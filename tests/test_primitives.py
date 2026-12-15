@@ -136,3 +136,19 @@ class TestTSIntegerSet:
         assert b.mask == a.mask and b.legacy == 5 and b.stored_dwords == 2
         b.set(90)
         assert not a.test(90)
+
+
+class TestWideIntegerSet:
+    def test_wide_set_read_and_trim(self):
+        from dtslib.primitives import MAX_TS_SET_DWORDS_READ
+        from dtslib.sequence_io import read_integer_set
+        from dtslib.stream import StreamReader
+
+        # 22 dwords (a set wider than stock TGE's 6) is read, not refused
+        raw = struct.pack("<ii", 0, 22) + b"".join(struct.pack("<I", 1 << (i % 32)) for i in range(22))
+        s = read_integer_set(StreamReader(raw))
+        assert s.stored_dwords == 22 and s.trimmed_dwords() == 22
+        assert MAX_TS_SET_DWORDS_READ == 32
+        # authoring still stops at the stock limit
+        with pytest.raises(ValueError):
+            TSIntegerSet().set(MAX_TS_SET_SIZE)

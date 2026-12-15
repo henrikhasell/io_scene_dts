@@ -10,7 +10,7 @@ from __future__ import annotations
 import struct
 
 from .errors import DtsError, DtsUnsupportedVersion
-from .primitives import MAX_TS_SET_DWORDS, Quat16, TSIntegerSet
+from .primitives import MAX_TS_SET_DWORDS_READ, Quat16, TSIntegerSet
 from .stream import StreamReader, StreamWriter
 from .types import (
     SEQ_BLEND,
@@ -33,8 +33,8 @@ DSQ_MAX_VERSION = 24
 def read_integer_set(r: StreamReader) -> TSIntegerSet:
     legacy = r.s32()  # "don't care" word, preserved for byte-identity
     sz = r.s32()
-    if sz > MAX_TS_SET_DWORDS:
-        raise DtsError(f"TSIntegerSet too large: {sz} dwords (max {MAX_TS_SET_DWORDS})")
+    if sz > MAX_TS_SET_DWORDS_READ:
+        raise DtsError(f"TSIntegerSet too large: {sz} dwords (max {MAX_TS_SET_DWORDS_READ})")
     mask = 0
     for i in range(sz):
         mask |= r.u32() << (32 * i)

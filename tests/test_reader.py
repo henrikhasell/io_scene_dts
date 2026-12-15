@@ -90,7 +90,7 @@ class TestUnsupportedVersions:
 
     def test_future_version_refused(self):
         data = bytearray(fixture_bytes("v24_test_crate.dts"))
-        data[0] = 25
+        data[0] = 26
         with pytest.raises(DtsUnsupportedVersion):
             read_shape(bytes(data))
 
@@ -190,3 +190,20 @@ class TestBasicStructure:
         assert len(shape.names) == n
         assert shape.add_name("brand_new_name") == n
         assert len(shape.names) == n + 1
+
+
+class TestVersion25MaterialList:
+    def test_v25_extra_column_skipped(self):
+        from dtslib.matlist import read_material_list, write_material_list
+        from dtslib.stream import StreamReader, StreamWriter
+        from dtslib.types import Material
+
+        mats = [Material(name="a"), Material(name="b", flags=3, detail_scale=0.5)]
+        w = StreamWriter()
+        write_material_list(w, mats, 25)
+        out = read_material_list(StreamReader(w.getvalue()), 25)
+        assert [(m.name, m.flags, m.detail_scale) for m in out] == [(m.name, m.flags, m.detail_scale) for m in mats]
+        # v25 is exactly one u32 per material longer than v24
+        w24 = StreamWriter()
+        write_material_list(w24, mats, 24)
+        assert len(w.getvalue()) == len(w24.getvalue()) + 4 * len(mats)

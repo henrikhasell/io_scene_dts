@@ -54,6 +54,12 @@ def read_material_list(r: StreamReader, version: int) -> list[Material]:
         for m in mats:
             m.detail_map = r.u32()
 
+    if version == 25:
+        # v25 stores one further u32 per material here.  The engine reads it
+        # and ignores it, so it is skipped rather than modelled.
+        for _ in mats:
+            r.u32()
+
     if version > 11:
         for m in mats:
             m.detail_scale = r.f32()
@@ -98,6 +104,9 @@ def write_material_list(w: StreamWriter, mats: list[Material], version: int = 24
             w.u32(m.bump_map)
         for m in mats:
             w.u32(m.detail_map)
+    if version == 25:
+        for _ in mats:  # the unused column read_material_list skips
+            w.u32(0)
     if version > 11:
         for m in mats:
             w.f32(m.detail_scale)
