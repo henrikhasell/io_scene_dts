@@ -12,6 +12,10 @@ from dataclasses import dataclass
 
 MAX_TS_SET_DWORDS = 6  # tsIntegerSet.h: 192 nodes/objects max
 MAX_TS_SET_SIZE = 32 * MAX_TS_SET_DWORDS
+# Engines built with a larger TSIntegerSet (the Torque 3D default, and some
+# shipped games) write sets of up to 32 dwords (1024 nodes/objects).  Reading
+# accepts that; authoring (MAX_TS_SET_SIZE) stays at the stock TGE limit.
+MAX_TS_SET_DWORDS_READ = 32
 
 _F32 = struct.Struct("<f")
 _S32 = struct.Struct("<i")
@@ -130,7 +134,7 @@ class TSIntegerSet:
     def trimmed_dwords(self) -> int:
         """Index of the highest non-zero dword + 1 (the engine's write rule)."""
         sz = 0
-        for i in range(MAX_TS_SET_DWORDS):
+        for i in range(MAX_TS_SET_DWORDS_READ):
             if self.mask >> (32 * i) & 0xFFFFFFFF:
                 sz = i + 1
         return sz

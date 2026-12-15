@@ -46,7 +46,8 @@ listed in `UNSUPPORTED.md` §3.
 | DTS v18–v17 | ● | ● | The flat-stream format, read and written by modules of their own (`old_reader.py`, `old_writer.py`).  No mesh bounds, no vertex sharing between detail levels, no merge indices, no LOD error metrics, no decal projection planes. |
 | DTS v16–v15 | ● | ● | The keyframe-table era: animation is stored keyframe-major and transposed both ways, and v15 indexes meshes through a list instead of a null-mesh marker.  `dtslib/old_reader.py:288`, `dtslib/old_writer.py:108` |
 | DTS v14 and older | ○ | ○ | Refused: no file that old exists in any corpus here, and the branches it needs would be written blind.  `dtslib/old_reader.py:50` |
-| DTS v25+ | ○ | ○ | Refused.  Torque 3D–era shapes are not read.  `dtslib/reader.py:71` |
+| DTS v25 | ● | ○ | Read only (the material list carries one extra unused u32 per material, which is skipped; written as v24).  `dtslib/matlist.py:57` |
+| DTS v26+ | ○ | ○ | Refused.  `dtslib/reader.py:71` |
 | DSQ v17–v24 | ● | ● | Reads every version, writes the modern layout.  Binds to bones by node-name matching. |
 | Buffer padding | ● | ● | The uninitialised bytes original files pad their 16- and 8-bit buffers with are captured on read and reused on write, so a rewrite stays byte-close. |
 

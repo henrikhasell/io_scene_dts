@@ -1,7 +1,7 @@
 """Golden-file sweep over the on-disk corpora (skipped if not present).
 
 Policy:
-- every v15-24 .dts parses; v14 and older, and v25 and newer, are refused
+- every v15-24 .dts parses; v14 and older, and v26 and newer, are refused
 - a same-version rewrite is byte-identical, with three documented exceptions
   (``NOT_BYTE_IDENTICAL``)
 - every file converts to every version 15-24 and reads back equal to what

@@ -36,7 +36,7 @@ from .types import (
 )
 
 MIN_VERSION = 19
-MAX_VERSION = 24
+MAX_VERSION = 25  # v25 (TGEA) differs from v24 only in the material list; see matlist.py
 
 
 def read_header(data: bytes) -> tuple[int, int]:
